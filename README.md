@@ -1,44 +1,28 @@
 # Distributed Microservices E-commerce Platform
 
+[![Go Version](https://img.shields.io/badge/Go-1.21+-00ADD8?logo=go)](https://golang.org)
+[![Kubernetes](https://img.shields.io/badge/Kubernetes-1.28+-326CE5?logo=kubernetes)](https://kubernetes.io)
+[![Docker](https://img.shields.io/badge/Docker-24.0+-2496ED?logo=docker)](https://docker.com)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A production-ready, cloud-native e-commerce platform built with Go microservices, event-driven architecture, and Kubernetes.
 
-## 🚀 Features
-
-- **Microservices Architecture**: Auth, Product, Order, Payment, Inventory, Shipping
-- **Event-Driven**: Kafka-based event streaming for async communication
-- **API Gateway**: Rate limiting, circuit breakers, JWT auth, WebSocket support
-- **Observability**: Distributed tracing with Jaeger, metrics, health checks
-- **High Availability**: Horizontal scaling, resilience patterns, retry logic
-- **Database**: PostgreSQL for writes, Redis for caching, Elasticsearch for search
-
-## 🛠 Tech Stack
-
-- **Language**: Go 1.21+
-- **Framework**: Gin, gRPC
-- **Databases**: PostgreSQL, Redis, Elasticsearch
-- **Message Broker**: Apache Kafka
-- **Container**: Docker, Kubernetes
-- **Monitoring**: Jaeger, Prometheus (optional)
-- **CI/CD**: GitLab CI/CD with auto-scaling
-
-## 📦 Quick Start
+## 🚀 Quick Start on Windows
 
 ### Prerequisites
-- Docker & Docker Compose
-- Go 1.21+
-- Make
+1. Install Docker Desktop from https://docker.com
+2. Enable WSL2 during Docker installation
+3. Install Go: `choco install golang -y`
+4. Install Make: `choco install make -y`
 
 ### Run Locally
-```bash
-# Clone and setup
-git clone https://github.com/NICHOLASKARANI/distributed-microservices-ecommerce
+```powershell
+# Clone the repository
+git clone https://github.com/NICHOLASKARANI/distributed-microservices-ecommerce.git
 cd distributed-microservices-ecommerce
 
-# Start all services
-make run-local
+# Run setup script
+.\setup.bat
 
-# Run tests
-make test
-
-# Load testing
-make load-test
+# Test the API
+.\test-api.ps1
