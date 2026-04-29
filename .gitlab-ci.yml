@@ -1,0 +1,49 @@
+stages:
+  - test
+  - build
+  - deploy
+
+variables:
+  DOCKER_REGISTRY: registry.gitlab.com
+  KUBE_NAMESPACE: ecommerce
+
+before_script:
+  - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+
+test:
+  stage: test
+  script:
+    - go test -v -race -cover ./...
+    - go vet ./...
+  only:
+    - main
+    - develop
+
+build-api-gateway:
+  stage: build
+  script:
+    - cd api-gateway
+    - docker build -t $CI_REGISTRY_IMAGE/api-gateway:$CI_COMMIT_SHA .
+    - docker push $CI_REGISTRY_IMAGE/api-gateway:$CI_COMMIT_SHA
+  only:
+    - main
+
+build-order-service:
+  stage: build
+  script:
+    - cd services/order-service
+    - docker build -t $CI_REGISTRY_IMAGE/order-service:$CI_COMMIT_SHA .
+    - docker push $CI_REGISTRY_IMAGE/order-service:$CI_COMMIT_SHA
+  only:
+    - main
+
+deploy:
+  stage: deploy
+  script:
+    - kubectl set image deployment/api-gateway api-gateway=$CI_REGISTRY_IMAGE/api-gateway:$CI_COMMIT_SHA -n $KUBE_NAMESPACE
+    - kubectl set image deployment/order-service order-service=$CI_REGISTRY_IMAGE/order-service:$CI_COMMIT_SHA -n $KUBE_NAMESPACE
+    - kubectl rollout status deployment/api-gateway -n $KUBE_NAMESPACE
+    - kubectl rollout status deployment/order-service -n $KUBE_NAMESPACE
+  only:
+    - main
+  when: manual

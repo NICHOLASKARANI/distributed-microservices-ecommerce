@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: ecommerce
+data:
+  REDIS_ADDR: "redis-service:6379"
+  DB_HOST: "postgres-service"
+  KAFKA_BROKERS: "kafka-service:9092"
+  JAEGER_ENDPOINT: "http://jaeger-service:14268/api/traces"

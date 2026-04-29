@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package order;
+
+option go_package = "./order";
+
+service OrderService {
+    rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse);
+    rpc GetOrder(GetOrderRequest) returns (GetOrderResponse);
+    rpc UpdateOrderStatus(UpdateOrderStatusRequest) returns (UpdateOrderStatusResponse);
+}
+
+message OrderItem {
+    string product_id = 1;
+    int32 quantity = 2;
+    double price = 3;
+}
+
+message CreateOrderRequest {
+    string user_id = 1;
+    repeated OrderItem items = 2;
+    string payment_method = 3;
+    string shipping_address = 4;
+}
+
+message CreateOrderResponse {
+    string order_id = 1;
+    string status = 2;
+    double total_amount = 3;
+}
+
+message GetOrderRequest {
+    string order_id = 1;
+}
+
+message GetOrderResponse {
+    string order_id = 1;
+    string user_id = 2;
+    repeated OrderItem items = 3;
+    double total_amount = 4;
+    string status = 5;
+    string created_at = 6;
+}
+
+message UpdateOrderStatusRequest {
+    string order_id = 1;
+    string status = 2;
+}
+
+message UpdateOrderStatusResponse {
+    bool success = 1;
+}
